@@ -123,10 +123,19 @@
   const v2      = document.getElementById('video2');
   const bar     = document.getElementById('progress-bar');
   const hint    = document.getElementById('hint');
+  const unlock  = document.getElementById('unlock');
+
+  unlock.addEventListener('click', () => {
+    unlock.classList.add('hidden');
+    v1.play().then(() => v1.pause()).catch(() => {});
+    v2.play().then(() => v2.pause()).catch(() => {});
+  }, { once: true });
 
   let v1Ready = false, v2Ready = false;
   v1.addEventListener('loadedmetadata', () => { v1Ready = true; render(); });
   v2.addEventListener('loadedmetadata', () => { v2Ready = true; render(); });
+  if (v1.readyState >= 1) { v1Ready = true; }
+  if (v2.readyState >= 1) { v2Ready = true; }
 
   const SPLIT = 0.5;
   let ticking = false;
@@ -165,6 +174,7 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  render();
 </script>
 
 </body>
